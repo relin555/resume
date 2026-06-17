@@ -1,0 +1,151 @@
+\documentclass[paper=a4,fontsize=11pt]{scrartcl} % KOMA-article class
+
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{amsmath,amsfonts,amsthm}     % Math packages
+\usepackage{graphicx}                    % Enable pdflatex
+\usepackage[svgnames]{xcolor}            % Colors by their 'svgnames'
+% Define A4 margins so the text block fits the page (no manual \textheight!)
+\usepackage[a4paper,top=1.6cm,bottom=1.4cm,left=2cm,right=2cm]{geometry}
+\usepackage{enumitem}                    % Control list spacing
+\usepackage{url}
+
+\frenchspacing              % Better looking spacings after periods
+\pagestyle{empty}           % No pagenumbers/headers/footers
+
+% Tighten all itemize lists globally
+\setlist[itemize]{leftmargin=1.4em,topsep=2pt,itemsep=1pt,parsep=0pt}
+
+%%% Custom sectioning (sectsty package)
+%%% ------------------------------------------------------------
+\usepackage{sectsty}
+
+\sectionfont{%			            % Change font of \section command
+	\usefont{OT1}{phv}{b}{n}%		% bch-b-n: CharterBT-Bold font
+	\sectionrule{0pt}{0pt}{-5pt}{3pt}}
+
+%%% Macros
+%%% ------------------------------------------------------------
+\newlength{\spacebox}
+\settowidth{\spacebox}{8888888888}			% Box to align text
+\newcommand{\sepspace}{\vspace*{1em}}		% Vertical space macro
+
+\newcommand{\MyName}[1]{ % Name
+		\Huge \usefont{OT1}{phv}{b}{n} \hfill #1
+		\par \normalsize \normalfont}
+
+\newcommand{\MySlogan}[1]{ % Slogan (optional)
+		\large \usefont{OT1}{phv}{m}{n}\hfill \textit{#1}
+		\par \normalsize \normalfont}
+
+% Less vertical space above/below each section title
+\newcommand{\NewPart}[1]{\vspace{2pt}\section*{\uppercase{#1}}\vspace{-2pt}}
+
+\newcommand{\PersonalEntry}[2]{
+		\noindent\hangindent=2em\hangafter=0 % Indentation
+		\parbox{\spacebox}{        % Box to align text
+		\textit{#1}}		       % Entry name (birth, address, etc.)
+		\hspace{1.5em} #2 \par}    % Entry value
+
+\newcommand{\SkillsEntry}[2]{      % Same as \PersonalEntry
+		\noindent\hangindent=2em\hangafter=0 % Indentation
+		\parbox{\spacebox}{        % Box to align text
+		\textit{#1}}			   % Entry name (birth, address, etc.)
+		\hspace{1.5em} #2 \par}    % Entry value
+
+\newcommand{\EducationEntry}[4]{
+		\noindent \textbf{#1} \hfill      % Study
+		\colorbox{Black}{%
+			\parbox{6em}{%
+			\hfill\color{White}#2}} \par  % Duration
+		\noindent \textit{#3} \par        % School
+		\noindent\hangindent=2em\hangafter=0 \small #4 % Description
+		\normalsize \par}
+
+\newcommand{\WorkEntry}[4]{				  % Same as \EducationEntry
+		\noindent \textbf{#1} \hfill      % Jobname
+		\colorbox{Black}{\color{White}#2} \par  % Duration
+		\noindent \textit{#3} \par              % Company
+		\noindent\hangindent=2em\hangafter=0 \small #4 % Description
+		\normalsize \par}
+
+%%% Begin Document
+%%% ------------------------------------------------------------
+\begin{document}
+
+% Photo (left) and name (right) on the same line to save vertical space
+\noindent
+\begin{minipage}[c]{0.30\textwidth}
+	\includegraphics[width=\linewidth]{Avatar_2.jpeg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.66\textwidth}
+	\MyName{Braichuk Sergei}
+	\MySlogan{Student HSE}
+\end{minipage}
+
+\vspace{0.5em}
+
+%%% Personal details
+%%% ------------------------------------------------------------
+\NewPart{Personal details}{}
+
+\PersonalEntry{Birth}{March 20, 1990}
+\PersonalEntry{Address}{Azovskaya 14, Moskow}
+\PersonalEntry{Phone}{(+7) 966-086-26-16}
+\PersonalEntry{Mail}{\url{sergeibraicuk@gmail.com}}
+\PersonalEntry{Language}{Russian, English}
+\PersonalEntry{github}{\url{https://github.com/relin555}}
+\PersonalEntry{gitvers}{\url{https://gitverse.ru/BachaSuperStar}}
+
+%%% Technical skills
+%%% ------------------------------------------------------------
+\NewPart{Technical skills}{}
+
+\SkillsEntry{Common features}{}
+\begin{itemize}
+\item{Preparation in mathematics (linear algebra, discrete mathematics).}
+\item{Understanding the basic principles of OOP.}
+\item{Knowledge in algorithms and data structures.}
+\end{itemize}
+
+\SkillsEntry{C++}{}
+\begin{itemize}
+\item {Thorough knowledge of the standard library, STL containers, and algorithms.}
+\item {Knowledge of the C++11/C++14 standard and some language capabilities.}
+\end{itemize}
+
+\SkillsEntry{Python}{}
+\begin{itemize}
+\item {Experience with the language for about six months.}
+\end{itemize}
+
+\SkillsEntry{ReactJS}{}
+\begin{itemize}
+\item {Experience with the language for about one year.}
+\end{itemize}
+
+\SkillsEntry{Swift}{}
+\begin{itemize}
+\item {Experience with the language for about three months.}
+\end{itemize}
+
+%%% Education
+%%% ------------------------------------------------------------
+\NewPart{Work Experience}{}
+
+\noindent \textbf{JavaScript Developer} \hfill
+\colorbox{Black}{\color{White}2023--2025} \par
+\noindent \textit{Charitable Organization for People in Need} \par
+\begin{itemize}
+\item Developed and maintained front-end features using JavaScript and React.
+\item Built interactive donation and volunteer registration forms.
+\item Improved website performance and accessibility for a wider audience.
+\item Collaborated with a small team to deliver new functionality on a volunteer basis.
+\end{itemize}
+
+\NewPart{Education}{}
+
+\EducationEntry{HSE}{2025-2029}{computer science and data analysis}{CGPA: 5.65}
+
+\end{document}
